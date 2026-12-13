@@ -1,0 +1,11 @@
+{
+  "stage": "discovery",
+  "decision": "HOLD",
+  "primary_claim": null,
+  "evidence": [],
+  "counterexample": null,
+  "next_decision": null,
+  "budget_remaining": null,
+  "protocol_version": null,
+  "seen_splits": []
+}

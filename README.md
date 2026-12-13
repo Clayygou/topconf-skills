@@ -1,0 +1,86 @@
+# TopConf Skills
+
+**20 个中文研究技能，覆盖计算机论文从选题到终稿的全过程。** 面向 ACL、ICLR、ICML、NeurIPS、CVPR 等会议的研究者。适合与能读取 Markdown 的 AI 助手配合，也可以作为人工研究检查表。
+
+20 Chinese-language research skills for computer science papers, with a reproducible paired comparison, LaTeX table and editable PowerPoint diagram.
+
+[从全流程开始](skills/topconf-workflow/SKILL.md) · [运行示例](#运行示例) · [方法与来源](skills/topconf-workflow/references/sources.md) · [MIT 许可](LICENSE)
+
+## 从一个研究问题开始
+
+假设一个检索系统的最终准确率偏低。你想训练更强的排序器，但正确答案可能根本没进入候选集合。先统计候选覆盖率和排序错误各占多少，再决定把实验预算花在检索还是排序上。
+
+1. **找到可推翻的解释。** 用同一批任务测量正确答案进入候选池的比例，以及已经入池却被排错的比例。
+2. **估算改进上限。** 固定候选池，假设排序总能选出池中正确答案。这个上限与当前结果的差距，决定纯排序策略还有多少空间。
+3. **决定下一步。** 若上限不足以达到事先定义的实用收益，停止这条排序路线。若标签不完整，先补真值。若提升空间充足，再用同一候选池比较强基线。
+
+## 使用方式
+
+从 GitHub 的 **Code** 菜单克隆或下载仓库。保留完整目录，让助手能读取跨技能引用。技能文档可直接使用，Python 只用于运行示例工具。
+
+在仓库根目录打开助手，复制以下任一请求。把示例问题换成自己的研究问题。
+
+```text
+读取 skills/topconf-workflow/SKILL.md，根据现有材料判断我处在哪个阶段。
+列出最可能推翻研究假设的证据，以及下一项最便宜的验证。
+```
+
+```text
+读取 skills/topconf-novelty-audit/SKILL.md，检查这份提案。
+按问题、机制、实验条件和结论对照最近邻，给出原文位置与待核实项。
+```
+
+```text
+读取 skills/topconf-adversarial-review/SKILL.md，预审这份匿名稿。
+优先检查那些会改变主结论的证据缺口。每个问题给页码和最小修复。
+```
+
+## 选用技能
+
+| 研究阶段 | 技能入口 | 产出 |
+|---|---|---|
+| 开始研究 | [全流程与交接](skills/topconf-workflow/SKILL.md) · [论文经验提取](skills/topconf-paper-learning/SKILL.md) · [创新发现](skills/topconf-idea-generation/SKILL.md) · [候选筛选](skills/topconf-topic-discovery/SKILL.md) | 提炼经验，提出能用廉价反例区分的候选 |
+| 确认贡献 | [查新与核引](skills/topconf-literature/SKILL.md) · [创新性审计](skills/topconf-novelty-audit/SKILL.md) · [定题与停线](skills/topconf-proposal/SKILL.md) · [投稿潜力](skills/topconf-paper-potential/SKILL.md) | 核对最近邻，确定新意、证据要求和终止条件 |
+| 开展实验 | [实验设计](skills/topconf-experiment-design/SKILL.md) · [执行与复现](skills/topconf-experiment-execution/SKILL.md) · [下一轮决策](skills/topconf-experiment-strategy/SKILL.md) · [统计与错误分析](skills/topconf-analysis/SKILL.md) | 冻结协议，检查分母与效应，决定是否追加预算 |
+| 组织证据 | [实验表格](skills/topconf-tables/SKILL.md) · [论文配图](skills/topconf-figures/SKILL.md) · [可编辑 PPT](skills/topconf-figure-pptx/SKILL.md) · [论文叙事](skills/topconf-storytelling/SKILL.md) | 制作可追溯的主表、主图和首页提纲 |
+| 成稿投稿 | [逐节写作](skills/topconf-writing/SKILL.md) · [对抗式预审](skills/topconf-adversarial-review/SKILL.md) · [投稿检查](skills/topconf-submission/SKILL.md) · [回复与终稿](skills/topconf-rebuttal/SKILL.md) | 把核心主张落实到正文，预审、回复并复核终稿 |
+
+## 运行示例
+
+建议使用 Python 3.10+ 和独立虚拟环境。在仓库根目录执行以下命令。示例使用 8 个合成任务，无需模型密钥或远程集群。
+
+```bash
+python -m pip install -r requirements.txt
+python tools/report.py examples/paired.csv out --expected 8 --plot
+python tools/audit.py examples/paired.csv out out/table.tex
+python tools/build_pptx.py out/diagram.pptx Input Retrieval Decision
+```
+
+| 输出 | 内容 |
+|---|---|
+| `out/summary.json` | 任务数、两组均值、配对差值与 95% 区间 |
+| `out/table.tex` | 可用 `\input{out/table.tex}` 嵌入论文的表格 |
+| `out/effect.pdf` | 含零参考线的差值及区间图 |
+| `out/diagram.pptx` | 由原生矩形、可编辑标签和连接箭头组成的线性示意图，支持 2 至 5 个短标签 |
+
+示例基线均值 50%，方法均值 57.5%，差值 **+7.5 个百分点**，配对自助法 95% 区间约为 **[−1.25, 17.50]**。区间包含零，这组演示数据仍容许小幅损失。
+
+### 换成自己的数据
+
+- 按 [CSV 示例](examples/paired.csv) 提供三列 `task,baseline,method`。每行一个独立任务，两种方法的得分均在 0 到 1 之间，任务等权。先根据实验协议处理重复、超时和缺失，再生成输入。
+- 将 `--expected` 改为计划的独立任务数。脚本检查数量、重复 ID 和分数范围。另行核对任务身份、数据版本与预登记清单。
+- 脚本按任务成对重抽 5,000 次，固定随机种子 42。聚类抽样、多层效应或需要从计数重算的指标应按 [分析指南](skills/topconf-analysis/references/analysis.md) 调整。
+- 仅生成 JSON 与 LaTeX 时可省略 `--plot`，报告与核对只用标准库。重复运行会更新同名产物，不同实验使用不同输出目录。
+- `audit.py` 复算示例报告并核对表中各行。可追加多个 UTF-8 稿件路径以提示邮箱、本机路径及部分作者命令。仍需人工核对匿名 PDF、图像、链接和元数据。
+
+## 管理研究记录
+
+复制模板到独立研究目录，按项目需要填写。[研究状态](templates/research_state.json) 记录当前决定与已查看的切分，[主张证据表](templates/claim_evidence.csv) 关联结论与来源，[实验账本](templates/experiment_ledger.jsonl) 给出单次运行记录示例。
+
+远程实验采用三个阶段决定。**GO** 只推进已通过的阶段，**HOLD** 写明最小缺件，**STOP** 记录反证或资源上限。详见[远程验证规范](skills/topconf-experiment-execution/references/remote.md)。
+
+## 贡献与许可
+
+欢迎提交可复现的失败案例、跨学科改进或工具修复。请用合成或获准公开的数据，附触发请求、实际结果和预期行为。会议规则引用当届官方原文。
+
+本仓库原创文档与代码采用 [MIT](LICENSE) 许可。设计参考与方法来源见[来源索引](skills/topconf-workflow/references/sources.md)。链接的外部项目与素材遵循各自的许可。

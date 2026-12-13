@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+.env
+out/
+private/
+*.log
+*.aux
