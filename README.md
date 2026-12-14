@@ -1,8 +1,8 @@
 # TopConf Skills
 
-**20 个中文研究技能，覆盖计算机论文从选题到终稿的全过程。** 面向 ACL、ICLR、ICML、NeurIPS、CVPR 等会议的研究者。适合与能读取 Markdown 的 AI 助手配合，也可以作为人工研究检查表。
+[English](README.en.md) · 简体中文
 
-20 Chinese-language research skills for computer science papers, with a reproducible paired comparison, LaTeX table and editable PowerPoint diagram.
+**23 个中文研究技能，覆盖计算机论文从选题到终稿的全过程。** 面向 ACL、ICLR、ICML、NeurIPS、CVPR 等会议的研究者。适合与能读取 Markdown 的 AI 助手配合，也可以作为人工研究检查表。
 
 [从全流程开始](skills/topconf-workflow/SKILL.md) · [运行示例](#运行示例) · [方法与来源](skills/topconf-workflow/references/sources.md) · [MIT 许可](LICENSE)
 
@@ -44,6 +44,21 @@
 | 开展实验 | [实验设计](skills/topconf-experiment-design/SKILL.md) · [执行与复现](skills/topconf-experiment-execution/SKILL.md) · [下一轮决策](skills/topconf-experiment-strategy/SKILL.md) · [统计与错误分析](skills/topconf-analysis/SKILL.md) | 冻结协议，检查分母与效应，决定是否追加预算 |
 | 组织证据 | [实验表格](skills/topconf-tables/SKILL.md) · [论文配图](skills/topconf-figures/SKILL.md) · [可编辑 PPT](skills/topconf-figure-pptx/SKILL.md) · [论文叙事](skills/topconf-storytelling/SKILL.md) | 制作可追溯的主表、主图和首页提纲 |
 | 成稿投稿 | [逐节写作](skills/topconf-writing/SKILL.md) · [对抗式预审](skills/topconf-adversarial-review/SKILL.md) · [投稿检查](skills/topconf-submission/SKILL.md) · [回复与终稿](skills/topconf-rebuttal/SKILL.md) | 把核心主张落实到正文，预审、回复并复核终稿 |
+| 同行比较 | [同领域对标](skills/topconf-peer-benchmark/SKILL.md) · [匿名盲评](skills/topconf-blind-ranking/SKILL.md) · [校准审计](skills/topconf-acceptance-calibration/SKILL.md) | 建立参照组、定位短板、核对录用概率的验证依据 |
+
+## 匿名盲评
+
+借鉴 [P-Accept](https://github.com/mikutyan4/P-Accept) 的相对排名方法。开题时比较同类论文的证据要求，成稿时用固定组修订，最后用独立留出组复评。上游项目可选，完整多模态评审和概率模型请按上游说明另行运行。
+
+准备已脱敏的 UTF-8 稿件 `private/draft.txt` 和参照目录 `private/peers/`，每篇参照一个 `.txt` 文件。默认建议 10 篇，工具最低支持 2 篇。以下命令使用标准库，输入留在本机。
+
+```bash
+python tools/blind_review.py prepare private/draft.txt private/peers private/review --rounds 3
+```
+
+1. 每轮只给隔离的评审者该轮目录副本。检查正文内的身份线索，协调者私存 `private-key.json`。工具只改文件名和顺序，正文脱敏由使用者负责。
+2. 按[六维评审流程](skills/topconf-blind-ranking/SKILL.md)分别评议并记录页码。协调者把每轮每维从强到弱的完整编号写进 `private/review/ballot.json`，例如三篇时填 `["Paper_02", "Paper_01", "Paper_03"]`。换序对决和未评原因另记。
+3. 运行 `python tools/blind_review.py summarize private/review` 获取各轮名次、中位数与范围。工具只做文本编排和排名汇总。仅有已录用参照时，不能从名次推导个人录用概率。
 
 ## 运行示例
 

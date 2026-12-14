@@ -24,6 +24,8 @@ description: 规划、接续或复盘计算机顶会论文全流程，从选题�
 
 ## 专项入口
 
+- 建立[同领域参照组](../topconf-peer-benchmark/SKILL.md)，修订和最终复评分别用两组材料。完整匿名稿可做[多轮盲评](../topconf-blind-ranking/SKILL.md)，再按[校准审计](../topconf-acceptance-calibration/SKILL.md)决定报告范围。
+
 - 方向尚宽时先做 [论文经验提取](../topconf-paper-learning/SKILL.md) 和 [创新发现](../topconf-idea-generation/SKILL.md)。
 - 立项前做 [创新审计](../topconf-novelty-audit/SKILL.md) 和 [投稿潜力判断](../topconf-paper-potential/SKILL.md)。
 - 结果矛盾或预算变化时做 [下一轮决策](../topconf-experiment-strategy/SKILL.md)。

@@ -1,0 +1,101 @@
+# TopConf Skills
+
+English · [简体中文](README.md)
+
+**23 Chinese-language research skills for computer science papers**, from choosing a question to preparing the camera-ready version. Use them with a Markdown-capable assistant or as checklists for your own work. This guide is in English. You can ask the assistant to respond in English.
+
+[Start with the workflow](skills/topconf-workflow/SKILL.md) · [Blind review](#blind-review) · [Run the examples](#run-the-examples) · [Sources](skills/topconf-workflow/references/sources.md) · [MIT license](LICENSE)
+
+## Start with a research decision
+
+Suppose a retrieval system often returns the wrong answer. Should you train a stronger reranker?
+
+1. Measure how often the correct answer enters the candidate pool and how often the ranker misses an answer already in the pool.
+2. Hold the pool fixed. An oracle that always picks a correct answer when one exists gives an upper bound on reranking gains.
+3. Compare the headroom with your minimum useful gain. If the ceiling is too low, investigate retrieval. If labels are incomplete, validate them first. Otherwise, compare strong rankers on the same candidates.
+
+## Use the skills
+
+Clone the repository or download it from the GitHub **Code** menu. Keep the directory structure intact for cross-references. The Markdown workflows work without installing Python. Open the repository in your assistant and try one of these prompts.
+
+```text
+Read skills/topconf-workflow/SKILL.md. Identify the current research stage,
+the strongest evidence against my hypothesis, and the cheapest decisive test.
+```
+
+```text
+Read skills/topconf-novelty-audit/SKILL.md. Compare this proposal with its
+closest predecessors by question, mechanism, conditions and conclusion.
+Cite specific passages and flag unresolved comparisons.
+```
+
+```text
+Read skills/topconf-adversarial-review/SKILL.md. Review this anonymous draft.
+Prioritize gaps that could change the main conclusion. Give a page reference
+and the smallest useful fix for each issue.
+```
+
+## Skill directory
+
+| Stage | Skills | What you get |
+|---|---|---|
+| Discovery | [Workflow](skills/topconf-workflow/SKILL.md) · [Learn from papers](skills/topconf-paper-learning/SKILL.md) · [Generate ideas](skills/topconf-idea-generation/SKILL.md) · [Screen topics](skills/topconf-topic-discovery/SKILL.md) | Candidate questions with inexpensive falsification tests |
+| Contribution | [Literature](skills/topconf-literature/SKILL.md) · [Novelty audit](skills/topconf-novelty-audit/SKILL.md) · [Proposal](skills/topconf-proposal/SKILL.md) · [Venue fit](skills/topconf-paper-potential/SKILL.md) | Closest work, defensible claims and stopping conditions |
+| Experiments | [Design](skills/topconf-experiment-design/SKILL.md) · [Execution](skills/topconf-experiment-execution/SKILL.md) · [Next experiment](skills/topconf-experiment-strategy/SKILL.md) · [Analysis](skills/topconf-analysis/SKILL.md) | A frozen protocol, reproducible estimates and a budget decision |
+| Presentation | [Tables](skills/topconf-tables/SKILL.md) · [Figures](skills/topconf-figures/SKILL.md) · [Editable slides](skills/topconf-figure-pptx/SKILL.md) · [Narrative](skills/topconf-storytelling/SKILL.md) | Traceable tables, figures and a first-page outline |
+| Submission | [Writing](skills/topconf-writing/SKILL.md) · [Adversarial review](skills/topconf-adversarial-review/SKILL.md) · [Submission checks](skills/topconf-submission/SKILL.md) · [Rebuttal](skills/topconf-rebuttal/SKILL.md) | Evidence-backed revisions and final checks |
+| Peer comparison | [Benchmark](skills/topconf-peer-benchmark/SKILL.md) · [Blind ranking](skills/topconf-blind-ranking/SKILL.md) · [Calibration audit](skills/topconf-acceptance-calibration/SKILL.md) | Matched peers, weaknesses by dimension and a check on probability claims |
+
+## Blind review
+
+This workflow draws on [P-Accept](https://github.com/mikutyan4/P-Accept). Compare evidence requirements at the proposal stage, use a fixed peer group for revisions and reserve a disjoint group for final evaluation. For the full multimodal protocol and prediction model, run the optional upstream project separately.
+
+Prepare a de-identified UTF-8 draft at `private/draft.txt` and one UTF-8 `.txt` file per peer under `private/peers/`. Aim for ten peers. The local utility accepts at least two and uses only the Python standard library.
+
+```bash
+python tools/blind_review.py prepare private/draft.txt private/peers private/review --rounds 3
+```
+
+1. Give each isolated reviewer a copy of only their round directory. The coordinator keeps `private-key.json` private. The utility randomizes filenames and order. Remove identifying information from the text yourself.
+2. Collect separate rankings for novelty, methodology, experiments, clarity, resistance to critical objections and overall quality. Ask for supporting passages. Fill each array in `private/review/ballot.json` with every ID once, strongest first. For three documents an example is `["Paper_02", "Paper_01", "Paper_03"]`. Record swapped-order comparisons and abstentions separately.
+3. Run `python tools/blind_review.py summarize private/review` to print per-round ranks, medians and ranges. The tool handles text preparation and aggregation only. An accepted-only comparison group cannot establish an individual acceptance probability. Check [calibration requirements](skills/topconf-acceptance-calibration/SKILL.md) before reporting predictions.
+
+## Run the examples
+
+Use Python 3.10+ in a virtual environment. Run from the repository root. The eight synthetic tasks require no API keys or remote infrastructure.
+
+```bash
+python -m pip install -r requirements.txt
+python tools/report.py examples/paired.csv out --expected 8 --plot
+python tools/audit.py examples/paired.csv out out/table.tex
+python tools/build_pptx.py out/diagram.pptx Input Retrieval Decision
+```
+
+| File | Contents |
+|---|---|
+| `out/summary.json` | Task count, group means, paired difference and 95% interval |
+| `out/table.tex` | LaTeX table for `\input{out/table.tex}` |
+| `out/effect.pdf` | Paired difference and interval with a zero reference line |
+| `out/diagram.pptx` | Editable linear diagram with native shapes and connected arrows, supporting two to five short labels |
+
+The example goes from 50% to 57.5%. The paired difference is **+7.5 percentage points** with a bootstrap 95% interval of approximately **[−1.25, 17.50]**. The interval also allows a small loss.
+
+### Use your own data
+
+- Follow the [CSV example](examples/paired.csv) with columns `task,baseline,method`. Supply one equally weighted independent task per row and scores between 0 and 1. Resolve repeated runs, missing observations and timeouts according to your protocol first.
+- Set `--expected` to the planned task count. The script checks counts, duplicate IDs and score ranges. Verify identities and versions against the frozen manifest separately.
+- The script resamples paired tasks 5,000 times with seed 42. Adapt the [analysis plan](skills/topconf-analysis/references/analysis.md) for clustered data, multilevel effects or metrics recomputed from counts.
+- Omit `--plot` for standard-library-only JSON and LaTeX generation. Use a distinct output directory for each experiment because repeated runs update files with the same names.
+- The audit recomputes results and checks the generated table. Append UTF-8 manuscript paths to flag potential emails, local paths and selected author commands. Review the rendered PDF, images, links and metadata manually.
+
+## Research records
+
+Copy the [research state](templates/research_state.json), [claim–evidence map](templates/claim_evidence.csv) and [experiment ledger](templates/experiment_ledger.jsonl) to a private project directory. Replace the sample entry with your own records.
+
+For remote experiments, **GO** authorizes the next specified stage, **HOLD** identifies missing evidence, and **STOP** records a falsifying result or resource limit. See the [remote validation protocol](skills/topconf-experiment-execution/references/remote.md).
+
+## Contributions and license
+
+Contributions are welcome. Include a reproducible request, observed behavior and expected outcome using synthetic or shareable data. Link to the official edition-specific source for conference policies.
+
+Original code and documentation are available under the [MIT license](LICENSE). See the [source index](skills/topconf-workflow/references/sources.md) for design influences. External projects and assets retain their respective licenses.

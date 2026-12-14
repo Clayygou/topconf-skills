@@ -3,5 +3,8 @@ __pycache__/
 .env
 out/
 private/
+private-key.json
+ballot.json
+round_*/
 *.log
 *.aux

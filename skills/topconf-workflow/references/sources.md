@@ -4,6 +4,7 @@
 
 | 来源 | 采纳内容及边界 |
 |---|---|
+| [P-Accept](https://github.com/mikutyan4/P-Accept) · [验证结果](https://github.com/mikutyan4/P-Accept/blob/main/RESULTS.md) | 参考匿名相对排名、分维度评审和换序对决。仓库自带工具仅作文本编排与描述性汇总。上游模型、权重和论文数据由上游管理。 |
 | [Supervisor-Skills](https://github.com/HKUSTDial/Supervisor-Skills) | 选题维度、技术稿与 Benchmark 稿设计、动机图/总览图、引言策略 |
 | [K-Dense Scientific Agent Skills](https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/docs/skills.md) | 分析与数据图审计、可访问性、多面板、缺失和不确定性 |
 | [Academic Research Skills](https://github.com/Imbad0202/academic-research-skills) · [Codex 版](https://github.com/Imbad0202/academic-research-skills-codex) | 主张溯源、预审、修订、引用与 LaTeX 核查。按上游授权使用相关材料 |
