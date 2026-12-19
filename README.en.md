@@ -2,7 +2,7 @@
 
 English · [简体中文](README.md)
 
-**23 Chinese-language research skills for computer science papers**, from choosing a question to preparing the camera-ready version. Use them with a Markdown-capable assistant or as checklists for your own work. This guide is in English. You can ask the assistant to respond in English.
+**24 Chinese-language research skills for computer science papers**, from choosing a question to preparing the camera-ready version. Use them with a Markdown-capable assistant or as checklists for your own work. This guide is in English. You can ask the assistant to respond in English.
 
 [Start with the workflow](skills/topconf-workflow/SKILL.md) · [Blind review](#blind-review) · [Run the examples](#run-the-examples) · [Sources](skills/topconf-workflow/references/sources.md) · [MIT license](LICENSE)
 
@@ -43,8 +43,19 @@ and the smallest useful fix for each issue.
 | Contribution | [Literature](skills/topconf-literature/SKILL.md) · [Novelty audit](skills/topconf-novelty-audit/SKILL.md) · [Proposal](skills/topconf-proposal/SKILL.md) · [Venue fit](skills/topconf-paper-potential/SKILL.md) | Closest work, defensible claims and stopping conditions |
 | Experiments | [Design](skills/topconf-experiment-design/SKILL.md) · [Execution](skills/topconf-experiment-execution/SKILL.md) · [Next experiment](skills/topconf-experiment-strategy/SKILL.md) · [Analysis](skills/topconf-analysis/SKILL.md) | A frozen protocol, reproducible estimates and a budget decision |
 | Presentation | [Tables](skills/topconf-tables/SKILL.md) · [Figures](skills/topconf-figures/SKILL.md) · [Editable slides](skills/topconf-figure-pptx/SKILL.md) · [Narrative](skills/topconf-storytelling/SKILL.md) | Traceable tables, figures and a first-page outline |
-| Submission | [Writing](skills/topconf-writing/SKILL.md) · [Adversarial review](skills/topconf-adversarial-review/SKILL.md) · [Submission checks](skills/topconf-submission/SKILL.md) · [Rebuttal](skills/topconf-rebuttal/SKILL.md) | Evidence-backed revisions and final checks |
+| Submission | [Author voice](skills/topconf-author-voice/SKILL.md) · [Writing](skills/topconf-writing/SKILL.md) · [Adversarial review](skills/topconf-adversarial-review/SKILL.md) · [Submission checks](skills/topconf-submission/SKILL.md) · [Rebuttal](skills/topconf-rebuttal/SKILL.md) | Evidence-backed revisions and final checks |
 | Peer comparison | [Benchmark](skills/topconf-peer-benchmark/SKILL.md) · [Blind ranking](skills/topconf-blind-ranking/SKILL.md) · [Calibration audit](skills/topconf-acceptance-calibration/SKILL.md) | Matched peers, weaknesses by dimension and a check on probability claims |
+
+## Editing for author voice
+
+Use [Author voice and evidence preservation](skills/topconf-author-voice/SKILL.md) to revise Chinese or English drafts. Try “Remove generic phrasing paragraph by paragraph. Preserve my terminology, numerical results, citations and strength of claims. Return clean prose and flag substantive changes.”
+
+```bash
+python tools/check_revision.py private/before.tex
+python tools/check_revision.py private/before.tex private/after.tex
+```
+
+With one file, the local tool flags common stock phrases. With two, it also compares counts of numbers, selected units, common LaTeX citations, math spans and qualifiers. Exit code 1 means a difference needs review. It uses only the Python standard library and reads UTF-8 text, Markdown and LaTeX. Check attribution, meaning and citation placement manually. It does not estimate an AI percentage. See [examples and research](skills/topconf-author-voice/references/editing.md).
 
 ## Blind review
 

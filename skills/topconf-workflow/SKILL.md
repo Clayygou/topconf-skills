@@ -31,3 +31,6 @@ description: 规划、接续或复盘计算机顶会论文全流程，从选题�
 - 结果矛盾或预算变化时做 [下一轮决策](../topconf-experiment-strategy/SKILL.md)。
 - 写作前用 [叙事设计](../topconf-storytelling/SKILL.md) 组织首页。需可编辑主图时读 [原生 PPT 主图](../topconf-figure-pptx/SKILL.md)。
 - 提交前用 [对抗式预审](../topconf-adversarial-review/SKILL.md) 复核最强反方。
+
+
+已有草稿需要去 AI 味、解释检测高亮或核对改写时，使用[作者风格与证据保真](../topconf-author-voice/SKILL.md)。复核数字归属、引用位置、限定条件与真实使用披露。

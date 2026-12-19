@@ -2,7 +2,7 @@
 
 [English](README.en.md) · 简体中文
 
-**23 个中文研究技能，覆盖计算机论文从选题到终稿的全过程。** 面向 ACL、ICLR、ICML、NeurIPS、CVPR 等会议的研究者。适合与能读取 Markdown 的 AI 助手配合，也可以作为人工研究检查表。
+**24 个中文研究技能，覆盖计算机论文从选题到终稿的全过程。** 面向 ACL、ICLR、ICML、NeurIPS、CVPR 等会议的研究者。适合与能读取 Markdown 的 AI 助手配合，也可以作为人工研究检查表。
 
 [从全流程开始](skills/topconf-workflow/SKILL.md) · [运行示例](#运行示例) · [方法与来源](skills/topconf-workflow/references/sources.md) · [MIT 许可](LICENSE)
 
@@ -43,8 +43,19 @@
 | 确认贡献 | [查新与核引](skills/topconf-literature/SKILL.md) · [创新性审计](skills/topconf-novelty-audit/SKILL.md) · [定题与停线](skills/topconf-proposal/SKILL.md) · [投稿潜力](skills/topconf-paper-potential/SKILL.md) | 核对最近邻，确定新意、证据要求和终止条件 |
 | 开展实验 | [实验设计](skills/topconf-experiment-design/SKILL.md) · [执行与复现](skills/topconf-experiment-execution/SKILL.md) · [下一轮决策](skills/topconf-experiment-strategy/SKILL.md) · [统计与错误分析](skills/topconf-analysis/SKILL.md) | 冻结协议，检查分母与效应，决定是否追加预算 |
 | 组织证据 | [实验表格](skills/topconf-tables/SKILL.md) · [论文配图](skills/topconf-figures/SKILL.md) · [可编辑 PPT](skills/topconf-figure-pptx/SKILL.md) · [论文叙事](skills/topconf-storytelling/SKILL.md) | 制作可追溯的主表、主图和首页提纲 |
-| 成稿投稿 | [逐节写作](skills/topconf-writing/SKILL.md) · [对抗式预审](skills/topconf-adversarial-review/SKILL.md) · [投稿检查](skills/topconf-submission/SKILL.md) · [回复与终稿](skills/topconf-rebuttal/SKILL.md) | 把核心主张落实到正文，预审、回复并复核终稿 |
+| 成稿投稿 | [去 AI 味](skills/topconf-author-voice/SKILL.md) · [逐节写作](skills/topconf-writing/SKILL.md) · [对抗式预审](skills/topconf-adversarial-review/SKILL.md) · [投稿检查](skills/topconf-submission/SKILL.md) · [回复与终稿](skills/topconf-rebuttal/SKILL.md) | 把核心主张落实到正文，预审、回复并复核终稿 |
 | 同行比较 | [同领域对标](skills/topconf-peer-benchmark/SKILL.md) · [匿名盲评](skills/topconf-blind-ranking/SKILL.md) · [校准审计](skills/topconf-acceptance-calibration/SKILL.md) | 建立参照组、定位短板、核对录用概率的验证依据 |
+
+## 中英文论文去 AI 味
+
+使用 [作者风格与证据保真](skills/topconf-author-voice/SKILL.md) 精修现稿。可直接要求助手“按我的原有术语逐段删除模板化表达，保留数字、引文和结论强度，给出净稿和需核对的改动”。
+
+```bash
+python tools/check_revision.py private/before.tex
+python tools/check_revision.py private/before.tex private/after.tex
+```
+
+单文件模式提示可复核的中英文套话。双文件模式还会比较数字、部分单位、常见 LaTeX 引文、公式和限定词的出现次数，发现差异时返回 1。只需 Python 标准库，支持 UTF-8 纯文本、Markdown 和 LaTeX。请人工核对数值归属、语义与引用位置。工具不估算 AI 生成比例。[示例与研究依据](skills/topconf-author-voice/references/editing.md)
 
 ## 匿名盲评
 
