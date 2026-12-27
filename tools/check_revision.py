@@ -17,10 +17,21 @@ HINTS = re.compile(
 )
 
 
+DEFENSIVE = re.compile(
+    r"审稿人可能(?:会)?(?:质疑|认为)|我们(?:希望|必须)强调|我们已经尽力|"
+    r"我们并未声称|可能似乎|受篇幅所限|"
+    r"\b(?:reviewers? (?:may|might) (?:argue|question|object)|"
+    r"we (?:wish to emphasize|do not claim)|might possibly suggest|"
+    r"due to space (?:limitations|constraints))\b", re.I
+)
+
+
 def inspect_draft(text):
     for line_no, line in enumerate(text.splitlines(), 1):
         for match in HINTS.finditer(line):
             print(f"Line {line_no}: review wording: {match.group()}")
+        for match in DEFENSIVE.finditer(line):
+            print(f"Line {line_no}: check defensive framing in context: {match.group()}")
 
 
 def compare(before, after):

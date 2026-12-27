@@ -48,6 +48,8 @@ and the smallest useful fix for each issue.
 
 ## Editing for author voice
 
+Start with the [central claim and experimental argument](skills/topconf-storytelling/references/story.md), sketch [two Figure 1 layouts](skills/topconf-figures/references/figure-one.md), then [revise defensive prose](skills/topconf-author-voice/references/direct-writing.md). The local checker flags some common defensive phrases for contextual review.
+
 Use [Author voice and evidence preservation](skills/topconf-author-voice/SKILL.md) to revise Chinese or English drafts. Try “Remove generic phrasing paragraph by paragraph. Preserve my terminology, numerical results, citations and strength of claims. Return clean prose and flag substantive changes.”
 
 ```bash
