@@ -5,6 +5,8 @@ description: 起草或重写计算机顶会论文的标题、摘要、引言、�
 
 # 顶会论文写作
 
+完成初稿后做[全文主语审查](../topconf-author-voice/references/first-person.md)，检查连续 We 起句、作者归属、段落衔接与结果前置。
+
 动笔前先做[主线设计](../topconf-storytelling/references/story.md)和[首图草案](../topconf-figures/references/figure-one.md)。正文直接陈述发现与证据，按[避免防御性写作](../topconf-author-voice/references/direct-writing.md)清除预演式自辩。
 
 1. 确认受众、稿型、篇幅、核心主张和证据状态。为事实、数字、引用、理论条件和适用范围建立主张—证据映射。

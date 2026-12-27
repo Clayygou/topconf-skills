@@ -48,6 +48,8 @@
 
 ## 中英文论文去 AI 味
 
+英文全文可运行 `python tools/check_revision.py --voice private/draft.tex`，或再追加改稿路径进行前后对照。按章节查看 we、our、us 次数、连续 We 起句行号和可前置的结果。分句与章节识别为启发式，单次读取一个版本文件，不展开 LaTeX 子文件。参见[全文主语审查](skills/topconf-author-voice/references/first-person.md)。
+
 写初稿可先做[论文主线与实验论证](skills/topconf-storytelling/references/story.md)，再画[Figure 1 两版草图](skills/topconf-figures/references/figure-one.md)。润色时按[避免防御性写作](skills/topconf-author-voice/references/direct-writing.md)把预设质疑改成可核验的设计理由。脚本会提示部分常见自辩措辞，最终按语境判断。
 
 使用 [作者风格与证据保真](skills/topconf-author-voice/SKILL.md) 精修现稿。可直接要求助手“按我的原有术语逐段删除模板化表达，保留数字、引文和结论强度，给出净稿和需核对的改动”。

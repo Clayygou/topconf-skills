@@ -48,14 +48,100 @@ def compare(before, after):
     return changes
 
 
+HEADING = re.compile(
+    r"^\s*(?:#{1,6}\s+(.+)|\\(?:section|subsection|chapter)\*?\{([^}]+)\}"
+    r"|\\begin\{(abstract)\}|(Abstract|Introduction|Methods?|Results|Discussion|Conclusion|References))\s*$",
+    re.I,
+)
+
+
+def inspect_voice(text, latex=False):
+    """Approximate prose counts, retaining source lines across wrapped sentences."""
+    section = "Body"
+    counts = Counter()
+    run = []
+    boundary = True
+    fence = None
+
+    def finish_run():
+        if len(run) >= 2:
+            print(f"Lines {run[0]}-{run[-1]}: {len(run)} consecutive We openings")
+        run.clear()
+
+    def finish_section():
+        finish_run()
+        if counts["sentences"]:
+            print(f"{section}: we={counts['we']} our={counts['our']} us={counts['us']} "
+                  f"We openings={counts['starts']}/{counts['sentences']} estimated sentences")
+        counts.clear()
+
+    for line_no, line in enumerate(text.splitlines(), 1):
+        stripped = line.strip()
+        if fence:
+            if stripped.startswith(fence):
+                fence = None
+            continue
+        if stripped.startswith(("~~~", chr(96) * 3)):
+            fence = stripped[:3]
+            continue
+        if stripped.startswith((">", "%")):
+            continue
+        if latex:
+            line = re.sub(r"(?<!\\)%.*", "", line)
+            stripped = line.strip()
+            if stripped in {r"\begin{document}", r"\end{document}"}:
+                continue
+        if stripped.startswith((r"\bibliography{", r"\begin{thebibliography}", r"\printbibliography")):
+            break
+        heading = HEADING.match(line)
+        if heading or stripped == r"\end{abstract}":
+            finish_section()
+            section = next(filter(None, heading.groups())) if heading else "Body"
+            if section.lower() in {"references", "bibliography"}:
+                break
+            boundary = True
+            continue
+        if not stripped:
+            finish_run()
+            boundary = True
+            continue
+        line = re.sub(r"\\(?:emph|textbf|textit|textsc)\{([^{}]*)\}", r"\1", line)
+        line = re.sub(r"\b(?:e\.g|i\.e|et al|Fig|Eq|Dr|Sec)\.", "abbr", line)
+        for token in re.finditer(r"[A-Za-z]+|\d+(?:\.\d+)?|[.!?]+(?=\s|$)", line):
+            word = token.group()
+            if word[0] in ".!?":
+                boundary = True
+                continue
+            if word.lower() in {"we", "our", "us"} and word != "US":
+                counts[word.lower()] += 1
+            if boundary:
+                counts["sentences"] += 1
+                if word.lower() == "we":
+                    run.append(line_no)
+                    counts["starts"] += 1
+                else:
+                    finish_run()
+            boundary = False
+        if re.search(r"\bwe (?:can see|find|observe|note|show) that\b", line, re.I):
+            print(f"Line {line_no}: consider leading with the finding")
+    finish_section()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("draft", type=Path)
     parser.add_argument("revision", nargs="?", type=Path)
+    parser.add_argument("--voice", action="store_true", help="Review first-person use by section")
     args = parser.parse_args()
     before = args.draft.read_text(encoding="utf-8-sig")
     after = args.revision.read_text(encoding="utf-8-sig") if args.revision else before
     inspect_draft(after)
+    if args.voice:
+        if args.revision:
+            print("Original")
+            inspect_voice(before, args.draft.suffix.lower() == ".tex")
+            print("Revision")
+        inspect_voice(after, (args.revision or args.draft).suffix.lower() == ".tex")
     if args.revision:
         changes = compare(before, after)
         for change in changes:

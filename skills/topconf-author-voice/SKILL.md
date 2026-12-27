@@ -1,9 +1,11 @@
 ---
 name: topconf-author-voice
-description: 中英文论文去 AI 味、降 AI 率诉求、检测报告复核、作者风格润色与改写保真。适用于已有草稿的逐段精修和 LaTeX 修改前后检查。
+description: 英文全文 we 过多、主语重复、中英文论文去 AI 味、降 AI 率诉求、检测报告复核、作者风格润色与改写保真。适用于已有草稿的逐段精修和 LaTeX 修改前后检查。
 ---
 
 # 作者风格与证据保真
+
+全文润色或发现 we、our 反复出现时，按[全文主语审查](references/first-person.md)处理。运行 `python tools/check_revision.py --voice private/draft.tex` 定位章节和行号，逐段判断作者、系统和证据各自承担的动作。
 
 按[避免防御性写作](references/direct-writing.md)检查假想质疑、重复自辩和多层弱化措辞。保留真实负结果、必要限定与披露。
 

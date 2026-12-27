@@ -48,6 +48,8 @@ and the smallest useful fix for each issue.
 
 ## Editing for author voice
 
+Run `python tools/check_revision.py --voice private/draft.tex` and optionally append a revision path. The [first-person review](skills/topconf-author-voice/references/first-person.md) counts we, our and us by section, locates repeated We openings and flags possible result-first edits. Sentence and heading detection are approximate. Supply one consolidated file per version. LaTeX includes are not expanded.
+
 Start with the [central claim and experimental argument](skills/topconf-storytelling/references/story.md), sketch [two Figure 1 layouts](skills/topconf-figures/references/figure-one.md), then [revise defensive prose](skills/topconf-author-voice/references/direct-writing.md). The local checker flags some common defensive phrases for contextual review.
 
 Use [Author voice and evidence preservation](skills/topconf-author-voice/SKILL.md) to revise Chinese or English drafts. Try “Remove generic phrasing paragraph by paragraph. Preserve my terminology, numerical results, citations and strength of claims. Return clean prose and flag substantive changes.”
