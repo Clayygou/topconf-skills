@@ -1,6 +1,7 @@
 """Local prose review hints and before/after checks for UTF-8 manuscripts."""
 import argparse
 import re
+import sys
 from collections import Counter
 from pathlib import Path
 
@@ -133,6 +134,9 @@ def main():
     parser.add_argument("revision", nargs="?", type=Path)
     parser.add_argument("--voice", action="store_true", help="Review first-person use by section")
     args = parser.parse_args()
+    if hasattr(sys.stdout, "reconfigure"):
+        # Legacy code pages such as GBK cannot print every character in a manuscript.
+        sys.stdout.reconfigure(errors="backslashreplace")
     before = args.draft.read_text(encoding="utf-8-sig")
     after = args.revision.read_text(encoding="utf-8-sig") if args.revision else before
     inspect_draft(after)

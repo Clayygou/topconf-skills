@@ -16,7 +16,16 @@
 
 ## 使用方式
 
-从 GitHub 的 **Code** 菜单克隆或下载仓库。保留完整目录，让助手能读取跨技能引用。技能文档可直接使用，Python 只用于运行示例工具。
+从 GitHub 的 **Code** 菜单克隆或下载仓库。保留完整目录，让助手能读取跨技能引用。技能文档可直接使用，Python 只用于运行脚本。
+
+安装到 Claude Code 的个人技能目录，或用 `--target` 指定其他助手的目录：
+
+```bash
+python tools/install.py
+python tools/install.py --check
+```
+
+第一条安装缺少的技能并更新有差异的技能，旧版移到技能目录旁的 `skills_backup`。第二条只报告差异，有差异时返回 1。拉取新版本后重跑即可同步。
 
 在仓库根目录打开助手，复制以下任一请求。把示例问题换成自己的研究问题。
 
@@ -46,17 +55,28 @@
 | 成稿投稿 | [去 AI 味](skills/topconf-author-voice/SKILL.md) · [逐节写作](skills/topconf-writing/SKILL.md) · [对抗式预审](skills/topconf-adversarial-review/SKILL.md) · [投稿检查](skills/topconf-submission/SKILL.md) · [回复与终稿](skills/topconf-rebuttal/SKILL.md) | 把核心主张落实到正文，预审、回复并复核终稿 |
 | 同行比较 | [同领域对标](skills/topconf-peer-benchmark/SKILL.md) · [匿名盲评](skills/topconf-blind-ranking/SKILL.md) · [校准审计](skills/topconf-acceptance-calibration/SKILL.md) | 建立参照组、定位短板、核对录用概率的验证依据 |
 
+## 近期查新
+
+立项前先查最近 6 个月的预印本，再读最近邻的附录。决定性对照有时只出现在附录表格里。只需 Python 标准库。检索词会发送给 arXiv，不要写入未公开内容。
+
+```bash
+python skills/topconf-literature/scripts/arxiv_search.py search '"candidate recall" reranking' '"multi-stage ranking"' --months 6 --out private/recent.md
+python skills/topconf-literature/scripts/arxiv_search.py read 2610.03130 --find "candidate recall" "reranking"
+```
+
+`search` 合并多条检索词的结果，保存 Markdown 与 JSON，记录每条的命中数、截断和失败。`read` 在 arXiv 的 HTML 全文中查词，附录段落优先显示。没有 HTML 版本时需手动读 PDF。工具不判断新颖性，也不覆盖 OpenReview 和仅见于论文集的论文。检索词写法与判定标准见[近期检索与附录核对](skills/topconf-literature/references/recent-search.md)。
+
 ## 中英文论文去 AI 味
 
-英文全文可运行 `python tools/check_revision.py --voice private/draft.tex`，或再追加改稿路径进行前后对照。按章节查看 we、our、us 次数、连续 We 起句行号和可前置的结果。分句与章节识别为启发式，单次读取一个版本文件，不展开 LaTeX 子文件。参见[全文主语审查](skills/topconf-author-voice/references/first-person.md)。
+英文全文可运行 `python skills/topconf-author-voice/scripts/check_revision.py --voice private/draft.tex`，或再追加改稿路径进行前后对照。按章节查看 we、our、us 次数、连续 We 起句行号和可前置的结果。分句与章节识别为启发式，单次读取一个版本文件，不展开 LaTeX 子文件。参见[全文主语审查](skills/topconf-author-voice/references/first-person.md)。
 
 写初稿可先做[论文主线与实验论证](skills/topconf-storytelling/references/story.md)，再画[Figure 1 两版草图](skills/topconf-figures/references/figure-one.md)。润色时按[避免防御性写作](skills/topconf-author-voice/references/direct-writing.md)把预设质疑改成可核验的设计理由。脚本会提示部分常见自辩措辞，最终按语境判断。
 
 使用 [作者风格与证据保真](skills/topconf-author-voice/SKILL.md) 精修现稿。可直接要求助手“按我的原有术语逐段删除模板化表达，保留数字、引文和结论强度，给出净稿和需核对的改动”。
 
 ```bash
-python tools/check_revision.py private/before.tex
-python tools/check_revision.py private/before.tex private/after.tex
+python skills/topconf-author-voice/scripts/check_revision.py private/before.tex
+python skills/topconf-author-voice/scripts/check_revision.py private/before.tex private/after.tex
 ```
 
 单文件模式提示可复核的中英文套话。双文件模式还会比较数字、部分单位、常见 LaTeX 引文、公式和限定词的出现次数，发现差异时返回 1。只需 Python 标准库，支持 UTF-8 纯文本、Markdown 和 LaTeX。请人工核对数值归属、语义与引用位置。工具不估算 AI 生成比例。[示例与研究依据](skills/topconf-author-voice/references/editing.md)
@@ -68,12 +88,12 @@ python tools/check_revision.py private/before.tex private/after.tex
 准备已脱敏的 UTF-8 稿件 `private/draft.txt` 和参照目录 `private/peers/`，每篇参照一个 `.txt` 文件。默认建议 10 篇，工具最低支持 2 篇。以下命令使用标准库，输入留在本机。
 
 ```bash
-python tools/blind_review.py prepare private/draft.txt private/peers private/review --rounds 3
+python skills/topconf-blind-ranking/scripts/blind_review.py prepare private/draft.txt private/peers private/review --rounds 3
 ```
 
 1. 每轮只给隔离的评审者该轮目录副本。检查正文内的身份线索，协调者私存 `private-key.json`。工具只改文件名和顺序，正文脱敏由使用者负责。
 2. 按[六维评审流程](skills/topconf-blind-ranking/SKILL.md)分别评议并记录页码。协调者把每轮每维从强到弱的完整编号写进 `private/review/ballot.json`，例如三篇时填 `["Paper_02", "Paper_01", "Paper_03"]`。换序对决和未评原因另记。
-3. 运行 `python tools/blind_review.py summarize private/review` 获取各轮名次、中位数与范围。工具只做文本编排和排名汇总。仅有已录用参照时，不能从名次推导个人录用概率。
+3. 运行 `python skills/topconf-blind-ranking/scripts/blind_review.py summarize private/review` 获取各轮名次、中位数与范围。工具只做文本编排和排名汇总。仅有已录用参照时，不能从名次推导个人录用概率。
 
 ## 运行示例
 
@@ -83,7 +103,7 @@ python tools/blind_review.py prepare private/draft.txt private/peers private/rev
 python -m pip install -r requirements.txt
 python tools/report.py examples/paired.csv out --expected 8 --plot
 python tools/audit.py examples/paired.csv out out/table.tex
-python tools/build_pptx.py out/diagram.pptx Input Retrieval Decision
+python skills/topconf-figure-pptx/scripts/build_pptx.py out/diagram.pptx Input Retrieval Decision
 ```
 
 | 输出 | 内容 |
@@ -111,6 +131,6 @@ python tools/build_pptx.py out/diagram.pptx Input Retrieval Decision
 
 ## 贡献与许可
 
-欢迎提交可复现的失败案例、跨学科改进或工具修复。请用合成或获准公开的数据，附触发请求、实际结果和预期行为。会议规则引用当届官方原文。
+欢迎提交可复现的失败案例、跨学科改进或工具修复。提交前运行 `python -m unittest discover tests`，测试不联网。请用合成或获准公开的数据，附触发请求、实际结果和预期行为。会议规则引用当届官方原文。
 
 本仓库原创文档与代码采用 [MIT](LICENSE) 许可。设计参考与方法来源见[来源索引](skills/topconf-workflow/references/sources.md)。链接的外部项目与素材遵循各自的许可。

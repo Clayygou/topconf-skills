@@ -10,7 +10,7 @@ description: 规划、接续或复盘计算机顶会论文全流程，从选题�
 | 当前问题 | 读对应技能 | 进入下一步的条件 |
 |---|---|---|
 | 有哪些值得验证的问题 | [选题](../topconf-topic-discovery/SKILL.md) | 有真实失败、独立真值、廉价反证 |
-| 前人已经做到哪一步 | [文献](../topconf-literature/SKILL.md) | 最近邻能对齐信息、设置与适用范围 |
+| 前人已经做到哪一步 | [文献](../topconf-literature/SKILL.md) | 近 6 个月检索已留档，最近邻能对齐信息、设置与适用范围 |
 | 该押哪一题 | [定题](../topconf-proposal/SKILL.md) | 核心主张、最强反方、成功与停线标准可检查 |
 | 怎么测与怎么执行 | [设计](../topconf-experiment-design/SKILL.md) · [执行](../topconf-experiment-execution/SKILL.md) | 协议、公平对照、留出与预算齐备 |
 | 能从结果推出什么 | [分析](../topconf-analysis/SKILL.md) | 主估计与边界可从逐次数据重算 |

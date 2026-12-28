@@ -16,7 +16,18 @@ Suppose a retrieval system often returns the wrong answer. Should you train a st
 
 ## Use the skills
 
-Clone the repository or download it from the GitHub **Code** menu. Keep the directory structure intact for cross-references. The Markdown workflows work without installing Python. Open the repository in your assistant and try one of these prompts.
+Clone the repository or download it from the GitHub **Code** menu. Keep the directory structure intact for cross-references. The Markdown workflows work without installing Python.
+
+Install the skills for Claude Code, or pass `--target` for another assistant's skill directory:
+
+```bash
+python tools/install.py
+python tools/install.py --check
+```
+
+The first command adds missing skills and updates those that differ, moving old copies to `skills_backup` next to the skill directory. The second only reports differences and exits with 1 if it finds any. Rerun after pulling a new version.
+
+Open the repository in your assistant and try one of these prompts.
 
 ```text
 Read skills/topconf-workflow/SKILL.md. Identify the current research stage,
@@ -46,17 +57,28 @@ and the smallest useful fix for each issue.
 | Submission | [Author voice](skills/topconf-author-voice/SKILL.md) · [Writing](skills/topconf-writing/SKILL.md) · [Adversarial review](skills/topconf-adversarial-review/SKILL.md) · [Submission checks](skills/topconf-submission/SKILL.md) · [Rebuttal](skills/topconf-rebuttal/SKILL.md) | Evidence-backed revisions and final checks |
 | Peer comparison | [Benchmark](skills/topconf-peer-benchmark/SKILL.md) · [Blind ranking](skills/topconf-blind-ranking/SKILL.md) · [Calibration audit](skills/topconf-acceptance-calibration/SKILL.md) | Matched peers, weaknesses by dimension and a check on probability claims |
 
+## Recent literature
+
+Before committing to a topic, search the last six months of preprints and read the appendices of the closest papers. Decisive controls are sometimes reported only there. The script uses the Python standard library. Queries are sent to arXiv, so leave out unpublished details.
+
+```bash
+python skills/topconf-literature/scripts/arxiv_search.py search '"candidate recall" reranking' '"multi-stage ranking"' --months 6 --out private/recent.md
+python skills/topconf-literature/scripts/arxiv_search.py read 2610.03130 --find "candidate recall" "reranking"
+```
+
+`search` merges several queries, saves Markdown and JSON, and records match counts, truncation and failures for each query. `read` locates terms in arXiv's HTML full text and lists appendix passages first. Papers without an HTML version need a manual PDF check. The tool does not judge novelty and does not cover OpenReview or venue-only papers. See the [query and decision guide](skills/topconf-literature/references/recent-search.md) (in Chinese).
+
 ## Editing for author voice
 
-Run `python tools/check_revision.py --voice private/draft.tex` and optionally append a revision path. The [first-person review](skills/topconf-author-voice/references/first-person.md) counts we, our and us by section, locates repeated We openings and flags possible result-first edits. Sentence and heading detection are approximate. Supply one consolidated file per version. LaTeX includes are not expanded.
+Run `python skills/topconf-author-voice/scripts/check_revision.py --voice private/draft.tex` and optionally append a revision path. The [first-person review](skills/topconf-author-voice/references/first-person.md) counts we, our and us by section, locates repeated We openings and flags possible result-first edits. Sentence and heading detection are approximate. Supply one consolidated file per version. LaTeX includes are not expanded.
 
 Start with the [central claim and experimental argument](skills/topconf-storytelling/references/story.md), sketch [two Figure 1 layouts](skills/topconf-figures/references/figure-one.md), then [revise defensive prose](skills/topconf-author-voice/references/direct-writing.md). The local checker flags some common defensive phrases for contextual review.
 
 Use [Author voice and evidence preservation](skills/topconf-author-voice/SKILL.md) to revise Chinese or English drafts. Try “Remove generic phrasing paragraph by paragraph. Preserve my terminology, numerical results, citations and strength of claims. Return clean prose and flag substantive changes.”
 
 ```bash
-python tools/check_revision.py private/before.tex
-python tools/check_revision.py private/before.tex private/after.tex
+python skills/topconf-author-voice/scripts/check_revision.py private/before.tex
+python skills/topconf-author-voice/scripts/check_revision.py private/before.tex private/after.tex
 ```
 
 With one file, the local tool flags common stock phrases. With two, it also compares counts of numbers, selected units, common LaTeX citations, math spans and qualifiers. Exit code 1 means a difference needs review. It uses only the Python standard library and reads UTF-8 text, Markdown and LaTeX. Check attribution, meaning and citation placement manually. It does not estimate an AI percentage. See [examples and research](skills/topconf-author-voice/references/editing.md).
@@ -68,12 +90,12 @@ This workflow draws on [P-Accept](https://github.com/mikutyan4/P-Accept). Compar
 Prepare a de-identified UTF-8 draft at `private/draft.txt` and one UTF-8 `.txt` file per peer under `private/peers/`. Aim for ten peers. The local utility accepts at least two and uses only the Python standard library.
 
 ```bash
-python tools/blind_review.py prepare private/draft.txt private/peers private/review --rounds 3
+python skills/topconf-blind-ranking/scripts/blind_review.py prepare private/draft.txt private/peers private/review --rounds 3
 ```
 
 1. Give each isolated reviewer a copy of only their round directory. The coordinator keeps `private-key.json` private. The utility randomizes filenames and order. Remove identifying information from the text yourself.
 2. Collect separate rankings for novelty, methodology, experiments, clarity, resistance to critical objections and overall quality. Ask for supporting passages. Fill each array in `private/review/ballot.json` with every ID once, strongest first. For three documents an example is `["Paper_02", "Paper_01", "Paper_03"]`. Record swapped-order comparisons and abstentions separately.
-3. Run `python tools/blind_review.py summarize private/review` to print per-round ranks, medians and ranges. The tool handles text preparation and aggregation only. An accepted-only comparison group cannot establish an individual acceptance probability. Check [calibration requirements](skills/topconf-acceptance-calibration/SKILL.md) before reporting predictions.
+3. Run `python skills/topconf-blind-ranking/scripts/blind_review.py summarize private/review` to print per-round ranks, medians and ranges. The tool handles text preparation and aggregation only. An accepted-only comparison group cannot establish an individual acceptance probability. Check [calibration requirements](skills/topconf-acceptance-calibration/SKILL.md) before reporting predictions.
 
 ## Run the examples
 
@@ -83,7 +105,7 @@ Use Python 3.10+ in a virtual environment. Run from the repository root. The eig
 python -m pip install -r requirements.txt
 python tools/report.py examples/paired.csv out --expected 8 --plot
 python tools/audit.py examples/paired.csv out out/table.tex
-python tools/build_pptx.py out/diagram.pptx Input Retrieval Decision
+python skills/topconf-figure-pptx/scripts/build_pptx.py out/diagram.pptx Input Retrieval Decision
 ```
 
 | File | Contents |
@@ -111,6 +133,6 @@ For remote experiments, **GO** authorizes the next specified stage, **HOLD** ide
 
 ## Contributions and license
 
-Contributions are welcome. Include a reproducible request, observed behavior and expected outcome using synthetic or shareable data. Link to the official edition-specific source for conference policies.
+Contributions are welcome. Run `python -m unittest discover tests` first. The tests work offline. Include a reproducible request, observed behavior and expected outcome using synthetic or shareable data. Link to the official edition-specific source for conference policies.
 
 Original code and documentation are available under the [MIT license](LICENSE). See the [source index](skills/topconf-workflow/references/sources.md) for design influences. External projects and assets retain their respective licenses.

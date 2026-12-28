@@ -2,6 +2,7 @@
 import argparse
 import json
 import re
+import sys
 from pathlib import Path
 
 from report import read_pairs, summarize
@@ -13,6 +14,9 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("sources", type=Path, nargs="*")
     args = parser.parse_args()
+    if hasattr(sys.stdout, "reconfigure"):
+        # Legacy code pages such as GBK cannot print every character in a file name.
+        sys.stdout.reconfigure(errors="backslashreplace")
     expected = summarize(read_pairs(args.csv))
     saved = json.loads((args.output / "summary.json").read_text(encoding="utf-8"))
     if expected != saved:

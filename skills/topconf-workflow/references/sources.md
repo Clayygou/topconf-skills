@@ -13,6 +13,7 @@
 | [Paper Plot Skills](https://github.com/Trae1ounG/paper-plot-skills) | Matplotlib 数据图样式和参考版式 |
 | [Nature Skills](https://github.com/Yuan1z0825/nature-skills) · [nature-image2ppt](https://github.com/Yuan1z0825/nature-skills/tree/main/skills/nature-image2ppt) | 脚本科学绘图、已有图像重建。适用于既有图像的对象级重建 |
 | [Vivid Illustration](https://github.com/yjz211/vivid-illustration-skill) · [许可](https://github.com/yjz211/vivid-illustration-skill/blob/main/LICENSE) | 可编辑架构 PPTX，以独立工具候选评估。按使用范围核对许可 |
+| [arXiv API](https://info.arxiv.org/help/api/index.html) · [使用条款](https://info.arxiv.org/help/api/tou.html) | 近期检索工具的数据来源，请求间隔至少 3 秒。Thank you to arXiv for use of its open access interoperability. |
 | [Top-Conf Figure Gallery](https://qwdwqfwq.github.io/topconf-paper-figure-gallery/) | 同会同类 Figure 1 构图参考，图源回到论文 |
 | [ARR 审稿表](https://aclrollingreview.org/reviewform) · [ARR 作者清单](https://aclrollingreview.org/authorchecklist) · [Responsible NLP](https://aclrollingreview.org/responsibleNLPresearch/) | 审查贡献与证据、程序性要求、伦理与披露 |
 | [NeurIPS 论文清单](https://neurips.cc/public/guides/PaperChecklist) · [ICLR 作者指南示例](https://iclr.cc/Conferences/2027/AuthorGuidelines) · [ICML 作者指南示例](https://icml.cc/Conferences/2026/AuthorInstructions) · [CVPR 作者指南示例](https://cvpr.thecvf.com/Conferences/2027/AuthorGuidelines) | 会议规则入口。年份链接用于导航和示例 |
