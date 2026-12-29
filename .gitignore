@@ -8,3 +8,4 @@ ballot.json
 round_*/
 *.log
 *.aux
+slurm-*.out

@@ -5,6 +5,8 @@ description: 在实验回传、预算变化或结果矛盾后，选择继续、�
 
 # 下一轮实验决策
 
+使用[双端执行器](../topconf-auto-experiment/SKILL.md)时，先查[历史](../topconf-experiment-memory/SKILL.md)与[看板](../topconf-experiment-dashboard/SKILL.md)。区分脚本的轮次状态和研究方向的继续或停止。若需比较竞争解释，交给[并行探索](../topconf-parallel-exploration/SKILL.md)。
+
 1. 逐条对照原判据，冻结已知结果。把机制失败、管道故障、问错问题和统计精度不足分开处理。
 
 2. 双端执行按数据、切分、配置及评分器哈希合并。检查计划任务、缺测、重复、重试费用与两端重合。版本冲突先分层，写清可合并范围。

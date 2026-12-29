@@ -2,7 +2,7 @@
 
 [English](README.en.md) · 简体中文
 
-**24 个中文研究技能，覆盖计算机论文从选题到终稿的全过程。** 面向 ACL、ICLR、ICML、NeurIPS、CVPR 等会议的研究者。适合与能读取 Markdown 的 AI 助手配合，也可以作为人工研究检查表。
+**28 个中文研究技能，覆盖计算机论文从选题到终稿的全过程。** 面向 ACL、ICLR、ICML、NeurIPS、CVPR 等会议的研究者。适合与能读取 Markdown 的 AI 助手配合，也可以作为人工研究检查表。
 
 [从全流程开始](skills/topconf-workflow/SKILL.md) · [运行示例](#运行示例) · [方法与来源](skills/topconf-workflow/references/sources.md) · [MIT 许可](LICENSE)
 
@@ -54,6 +54,23 @@ python tools/install.py --check
 | 组织证据 | [实验表格](skills/topconf-tables/SKILL.md) · [论文配图](skills/topconf-figures/SKILL.md) · [可编辑 PPT](skills/topconf-figure-pptx/SKILL.md) · [论文叙事](skills/topconf-storytelling/SKILL.md) | 制作可追溯的主表、主图和首页提纲 |
 | 成稿投稿 | [去 AI 味](skills/topconf-author-voice/SKILL.md) · [逐节写作](skills/topconf-writing/SKILL.md) · [对抗式预审](skills/topconf-adversarial-review/SKILL.md) · [投稿检查](skills/topconf-submission/SKILL.md) · [回复与终稿](skills/topconf-rebuttal/SKILL.md) | 把核心主张落实到正文，预审、回复并复核终稿 |
 | 同行比较 | [同领域对标](skills/topconf-peer-benchmark/SKILL.md) · [匿名盲评](skills/topconf-blind-ranking/SKILL.md) · [校准审计](skills/topconf-acceptance-calibration/SKILL.md) | 建立参照组、定位短板、核对录用概率的验证依据 |
+
+## GPU 集群与 API 双端实验
+
+[自动实验](skills/topconf-auto-experiment/SKILL.md) · [实验记忆](skills/topconf-experiment-memory/SKILL.md) · [并行探索](skills/topconf-parallel-exploration/SKILL.md) · [实验看板](skills/topconf-experiment-dashboard/SKILL.md)
+
+在仓库根目录用 Python 3.10+ 运行。示例仅用标准库，两轮共模拟 40 次调用，无需联网、显卡或密钥。
+
+```bash
+python skills/topconf-auto-experiment/scripts/experiment.py init private/demo skills/topconf-auto-experiment/examples/demo.json
+python skills/topconf-auto-experiment/scripts/experiment.py loop private/demo
+```
+
+打开 `private/demo/report.html` 查看趋势，查 `report.json` 追溯分端用量和退化样本。示例中，否定词规则让四条合成样本的准确率从 50% 升至 100%，第二轮沿用该方案。数字仅用于检查流程。
+
+[真实部署指南](skills/topconf-auto-experiment/deployment.md) 包含 Slurm 数组、vLLM、兼容对话接口、分端回传和恢复命令。真实初始化与执行都要显式加 `--live`。仅发送已获授权的数据，另设费用上限。运行产物保留在私有目录。
+
+脚本用于有标准标签的分类任务，逐轮测试预设提示改动。两端均不退化且平均提升达标时，选增益最高者。缺件或失败则暂停。开发结束后冻结方案，另用独立留出集复验。模型训练和开放式生成评审需要另配执行器。
 
 ## 近期查新
 

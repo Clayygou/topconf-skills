@@ -4,6 +4,9 @@
 
 | 来源 | 采纳内容及边界 |
 |---|---|
+| [local-autoresearch](https://github.com/conglu1997/local-autoresearch) · [autoresearch](https://github.com/karpathy/autoresearch) | 参考父方案、保留或放弃、固定资源比较。此处用预设提示变体、请求上限和两端分项裁决。 |
+| [Optuna](https://optuna.readthedocs.io/en/stable/tutorial/10_key_features/004_distributed.html) · [Ray Tune](https://docs.ray.io/en/latest/tune/tutorials/tune-fault-tolerance.html) | 参考分布式试验和恢复机制。这里用文件保留任务状态，无需安装这两个框架。 |
+| [Slurm](https://slurm.schedmd.com/job_array.html) · [vLLM](https://docs.vllm.ai/en/latest/serving/openai_compatible_server/) | 作业数组分片和兼容接口部署，按本地集群与模型版本预检。 |
 | [P-Accept](https://github.com/mikutyan4/P-Accept) · [验证结果](https://github.com/mikutyan4/P-Accept/blob/main/RESULTS.md) | 参考匿名相对排名、分维度评审和换序对决。仓库自带工具仅作文本编排与描述性汇总。上游模型、权重和论文数据由上游管理。 |
 | [Supervisor-Skills](https://github.com/HKUSTDial/Supervisor-Skills) | 选题维度、技术稿与 Benchmark 稿设计、动机图/总览图、引言策略 |
 | [K-Dense Scientific Agent Skills](https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/docs/skills.md) | 分析与数据图审计、可访问性、多面板、缺失和不确定性 |

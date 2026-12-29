@@ -1,0 +1,24 @@
+{
+  "models": {"gpu": "local-model", "api": "remote-model"},
+  "labels": ["yes", "no"],
+  "baseline": "Is the review positive? Answer only yes or no.",
+  "tasks": [
+    {"id": "a", "input": "good", "gold": "yes"},
+    {"id": "b", "input": "bad", "gold": "no"},
+    {"id": "c", "input": "not good", "gold": "no"},
+    {"id": "d", "input": "not bad", "gold": "yes"}
+  ],
+  "rounds": [
+    [
+      {"strategy": "mechanism", "hypothesis": "Explicit polarity reversal helps.", "append": "Account for negation."},
+      {"strategy": "simplify", "hypothesis": "Short answers improve formatting.", "append": "Use a single word."}
+    ],
+    [
+      {"strategy": "refine", "hypothesis": "A format reminder helps.", "append": "Return lowercase text."}
+    ]
+  ],
+  "min_gain": 0.05,
+  "max_calls": 40,
+  "timeout": 60,
+  "max_tokens": 16
+}

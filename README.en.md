@@ -2,7 +2,7 @@
 
 English · [简体中文](README.md)
 
-**24 Chinese-language research skills for computer science papers**, from choosing a question to preparing the camera-ready version. Use them with a Markdown-capable assistant or as checklists for your own work. This guide is in English. You can ask the assistant to respond in English.
+**28 Chinese-language research skills for computer science papers**, from choosing a question to preparing the camera-ready version. Use them with a Markdown-capable assistant or as checklists for your own work. This guide is in English. You can ask the assistant to respond in English.
 
 [Start with the workflow](skills/topconf-workflow/SKILL.md) · [Blind review](#blind-review) · [Run the examples](#run-the-examples) · [Sources](skills/topconf-workflow/references/sources.md) · [MIT license](LICENSE)
 
@@ -56,6 +56,23 @@ and the smallest useful fix for each issue.
 | Presentation | [Tables](skills/topconf-tables/SKILL.md) · [Figures](skills/topconf-figures/SKILL.md) · [Editable slides](skills/topconf-figure-pptx/SKILL.md) · [Narrative](skills/topconf-storytelling/SKILL.md) | Traceable tables, figures and a first-page outline |
 | Submission | [Author voice](skills/topconf-author-voice/SKILL.md) · [Writing](skills/topconf-writing/SKILL.md) · [Adversarial review](skills/topconf-adversarial-review/SKILL.md) · [Submission checks](skills/topconf-submission/SKILL.md) · [Rebuttal](skills/topconf-rebuttal/SKILL.md) | Evidence-backed revisions and final checks |
 | Peer comparison | [Benchmark](skills/topconf-peer-benchmark/SKILL.md) · [Blind ranking](skills/topconf-blind-ranking/SKILL.md) · [Calibration audit](skills/topconf-acceptance-calibration/SKILL.md) | Matched peers, weaknesses by dimension and a check on probability claims |
+
+## GPU and API experiments
+
+[Automatic trials](skills/topconf-auto-experiment/SKILL.md) · [Experiment memory](skills/topconf-experiment-memory/SKILL.md) · [Parallel exploration](skills/topconf-parallel-exploration/SKILL.md) · [Dashboard](skills/topconf-experiment-dashboard/SKILL.md)
+
+Run a two-round prompt comparison from the repository root with Python 3.10+ and the standard library. The fixture simulates 40 calls without network access or credentials.
+
+```bash
+python skills/topconf-auto-experiment/scripts/experiment.py init private/demo skills/topconf-auto-experiment/examples/demo.json
+python skills/topconf-auto-experiment/scripts/experiment.py loop private/demo
+```
+
+Open `private/demo/report.html` and inspect `report.json`. The synthetic negation rule raises accuracy from 50% to 100% on four examples. Round two retains that parent. These values test the workflow only.
+
+[Live deployment guide](skills/topconf-auto-experiment/deployment.md) covers Slurm arrays, vLLM, compatible chat endpoints, separate returns and recovery. Both initialization and execution require `--live` for real calls. Use approved inputs and enforce spending limits externally. Keep all run files private.
+
+The runner tests predefined prompt additions on labeled classification tasks. It promotes the best mean gain above or at the threshold only if neither endpoint regresses. Missing or failed records pause selection. Freeze the final prompt before independent confirmation. Model training and open-ended judging require separate implementations.
 
 ## Recent literature
 
