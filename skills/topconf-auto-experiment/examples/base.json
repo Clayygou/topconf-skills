@@ -1,0 +1,13 @@
+{
+  "files": ["train.py"],
+  "entry": "train.py",
+  "params": {"steps": 160, "quadratic": true},
+  "seeds": [7, 19, 31],
+  "variants": [],
+  "metric": "mse",
+  "direction": "min",
+  "max_jobs": 15,
+  "timeout": 120,
+  "data_version": "synthetic-curve-v1",
+  "evaluation": null
+}

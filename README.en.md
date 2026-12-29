@@ -61,6 +61,28 @@ and the smallest useful fix for each issue.
 
 [Automatic trials](skills/topconf-auto-experiment/SKILL.md) · [Experiment memory](skills/topconf-experiment-memory/SKILL.md) · [Parallel exploration](skills/topconf-parallel-exploration/SKILL.md) · [Dashboard](skills/topconf-experiment-dashboard/SKILL.md)
 
+### Unattended research jobs
+
+**One Slurm submission** runs PyTorch training, a bias ablation and a Tanh-to-ReLU source edit across three seeds. Run from the repository root on a cluster with Python 3.10+, CUDA PyTorch and one available GPU.
+
+```bash
+sbatch skills/topconf-auto-experiment/scripts/unattended.sh private/neural
+```
+
+The job writes checkpoints, logs, a source diff, `summary.csv`, `report.html` and `report.json` under `private/neural/`. The autopilot rejects external API evaluation. The supplied training example needs no credentials or model downloads. Check cluster charges and quotas separately.
+
+**CPU quick start** trains a regression model using only the Python standard library.
+
+```bash
+python skills/topconf-auto-experiment/scripts/autopilot.py private/cpu skills/topconf-auto-experiment/examples/study.json --execute
+```
+
+[Study guide](skills/topconf-auto-experiment/study.md) · [PyTorch adapter](skills/topconf-auto-experiment/examples/neural.py) · [Ablation grid](skills/topconf-auto-experiment/examples/grid.json) · [Local generation and judging](skills/topconf-auto-experiment/examples/local.json)
+
+Bring a trusted Python entry point and numeric metrics. The runner applies declared edits to per-job copies and computes paired gains across seeds. Open-ended evaluation supports local model scoring or an optional separate API worker. External requests require explicit opt-in and may cost money.
+
+### Classification prompt demo
+
 Run a two-round prompt comparison from the repository root with Python 3.10+ and the standard library. The fixture simulates 40 calls without network access or credentials.
 
 ```bash
@@ -72,7 +94,7 @@ Open `private/demo/report.html` and inspect `report.json`. The synthetic negatio
 
 [Live deployment guide](skills/topconf-auto-experiment/deployment.md) covers Slurm arrays, vLLM, compatible chat endpoints, separate returns and recovery. Both initialization and execution require `--live` for real calls. Use approved inputs and enforce spending limits externally. Keep all run files private.
 
-The runner tests predefined prompt additions on labeled classification tasks. It promotes the best mean gain above or at the threshold only if neither endpoint regresses. Missing or failed records pause selection. Freeze the final prompt before independent confirmation. Model training and open-ended judging require separate implementations.
+The runner tests predefined prompt additions on labeled classification tasks. It promotes the best mean gain above or at the threshold only if neither endpoint regresses. Missing or failed records pause selection. Freeze the final prompt before independent confirmation.
 
 ## Recent literature
 

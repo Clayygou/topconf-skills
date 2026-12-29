@@ -1,9 +1,18 @@
 ---
 name: topconf-auto-experiment
-description: 为有标准标签的分类任务规划并运行 GPU 与 API 双端提示词实验，按预算迭代，遇到证据缺口暂停。
+description: 运行无人值守科研实验，自动修改代码副本、训练模型、做多种子消融、评测开放生成，或比较 GPU 和 API 上的分类提示。
 ---
 
 # 有预算的双端实验
+
+## 默认路径
+
+1. 读[通用实验指南](study.md)，冻结数据版本、独立实验单位、主指标及方向、假设、种子、执行环境、预算与停线。训练入口只接入受信代码。没有外部调用授权时选本地执行。
+2. 选 [CPU](examples/study.json)、[神经网络](examples/neural.json) 或[本地生成](examples/local.json)。用 [grid](examples/grid.json) 生成单因素消融。预检差异和小任务。让变体共享数据、主评分器和预算，禁止改动评测代码抬高成绩。
+3. 运行 scripts/autopilot.py 或一次提交 scripts/unattended.sh。分片、外部 API 评分走 scripts/study.py。GO 表示可按冻结协议执行。HOLD 时列出失败任务和补件。超过成本、数据许可或预设停线则 STOP。
+4. 核对报告、逐种子差异、消融方向和成本，检查独立留出及人工复核。COMPLETE 仅说明预定记录齐全。生成评审分单列，尤其标记生成器与裁判相同的自评偏差。
+
+## 可选路径，双端分类提示搜索
 
 1. 按[实验设计](../topconf-experiment-design/SKILL.md)冻结开发集、标签、两个模型版本、主指标和最小有用提升。记录每轮要排除的解释。若任务需要训练、开放生成评分或不同端不同样本，停止套用本评分器。
 2. 复制[配置](examples/demo.json)到私有目录。每个变体仅追加一段提示，写出 strategy、可证伪 hypothesis 与 append。每轮重新测父方案。例子中检验否定词规则时，同时看普通句是否退化。每端先用获准的小样本做接口预检，另计预算。

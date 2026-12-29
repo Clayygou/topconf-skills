@@ -1,0 +1,35 @@
+{
+  "files": [
+    "generate.py"
+  ],
+  "entry": "generate.py",
+  "params": {
+    "instruction": "Explain the computation briefly."
+  },
+  "seeds": [
+    7
+  ],
+  "variants": [
+    {
+      "name": "concise",
+      "params": {
+        "instruction": "Give just the number."
+      },
+      "edits": []
+    }
+  ],
+  "metric": "prompt_chars",
+  "direction": "min",
+  "max_jobs": 2,
+  "timeout": 120,
+  "data_version": "synthetic-curve-v1",
+  "evaluation": {
+    "judge": "api",
+    "generator": "gpu",
+    "rubric": "Check whether the numerical forecast matches twice the square of the input plus one within 0.1 and the explanation is clear. Score 1 for both, 0.5 for only one, 0 otherwise.",
+    "items": 2,
+    "max_calls": 8,
+    "max_tokens": 128,
+    "timeout": 60
+  }
+}

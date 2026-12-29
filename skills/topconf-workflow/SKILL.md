@@ -13,7 +13,7 @@ description: 规划、接续或复盘计算机顶会论文全流程，从选题�
 | 前人已经做到哪一步 | [文献](../topconf-literature/SKILL.md) | 近 6 个月检索已留档，最近邻能对齐信息、设置与适用范围 |
 | 该押哪一题 | [定题](../topconf-proposal/SKILL.md) | 核心主张、最强反方、成功与停线标准可检查 |
 | 怎么测与怎么执行 | [设计](../topconf-experiment-design/SKILL.md) · [执行](../topconf-experiment-execution/SKILL.md) | 协议、公平对照、留出与预算齐备 |
-| 怎么跑双端分类实验 | [自动实验](../topconf-auto-experiment/SKILL.md) · [并行探索](../topconf-parallel-exploration/SKILL.md) | 已授权数据和预算，分片及回传路径明确 |
+| 如何训练、消融、自动改代码或评测生成 | [自动实验](../topconf-auto-experiment/SKILL.md) · [并行探索](../topconf-parallel-exploration/SKILL.md) | 已冻结协议、代码改动、数据与预算，默认使用集群本地资源 |
 | 如何判断是否继续搜索 | [实验记忆](../topconf-experiment-memory/SKILL.md) · [看板](../topconf-experiment-dashboard/SKILL.md) | 两端记录完整、负结果可查、独立复验与开发分离 |
 | 能从结果推出什么 | [分析](../topconf-analysis/SKILL.md) | 主估计与边界可从逐次数据重算 |
 | 怎样让审稿人读懂 | [表格](../topconf-tables/SKILL.md) · [配图](../topconf-figures/SKILL.md) · [写作](../topconf-writing/SKILL.md) | 摘要、图表与复现材料来自同一版本 |

@@ -1,0 +1,7 @@
+{
+  "disable": ["quadratic"],
+  "parameters": {"steps": [80]},
+  "code": [
+    {"file": "train.py", "old": "x * x", "alternatives": ["abs(x)", "x ** 3"]}
+  ]
+}

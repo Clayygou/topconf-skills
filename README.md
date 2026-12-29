@@ -59,6 +59,28 @@ python tools/install.py --check
 
 [自动实验](skills/topconf-auto-experiment/SKILL.md) · [实验记忆](skills/topconf-experiment-memory/SKILL.md) · [并行探索](skills/topconf-parallel-exploration/SKILL.md) · [实验看板](skills/topconf-experiment-dashboard/SKILL.md)
 
+### 无人值守科研实验
+
+**远程只提交一次**。在仓库根目录执行下列命令，默认用一张 GPU 跑 PyTorch 训练、去偏置消融和 Tanh 改 ReLU 的代码实验，每种设置三个种子。需预装 Python 3.10+ 和 CUDA 版 PyTorch。
+
+```bash
+sbatch skills/topconf-auto-experiment/scripts/unattended.sh private/neural
+```
+
+任务结束后直接查看 `private/neural/` 中的 `summary.csv`、`report.html` 和 `report.json`。同时保留权重、日志和代码差异。无人值守入口拒绝外部 API 评测。默认示例无需密钥或下载权重。集群机时和存储是否计费由站点决定。
+
+**本地零依赖试跑**，使用 Python 标准库训练回归模型。
+
+```bash
+python skills/topconf-auto-experiment/scripts/autopilot.py private/cpu skills/topconf-auto-experiment/examples/study.json --execute
+```
+
+[通用实验指南](skills/topconf-auto-experiment/study.md) · [PyTorch 适配示例](skills/topconf-auto-experiment/examples/neural.py) · [自动消融配置](skills/topconf-auto-experiment/examples/grid.json) · [本地生成与评审](skills/topconf-auto-experiment/examples/local.json)
+
+可接入自定义 Python 训练入口和数值指标。执行器在独立副本中自动应用预设代码改动，按相同种子计算配对收益。开放式评测可用本地模型，也可单独启用可能收费的 API 端。
+
+### 分类提示词示例
+
 在仓库根目录用 Python 3.10+ 运行。示例仅用标准库，两轮共模拟 40 次调用，无需联网、显卡或密钥。
 
 ```bash
@@ -70,7 +92,7 @@ python skills/topconf-auto-experiment/scripts/experiment.py loop private/demo
 
 [真实部署指南](skills/topconf-auto-experiment/deployment.md) 包含 Slurm 数组、vLLM、兼容对话接口、分端回传和恢复命令。真实初始化与执行都要显式加 `--live`。仅发送已获授权的数据，另设费用上限。运行产物保留在私有目录。
 
-脚本用于有标准标签的分类任务，逐轮测试预设提示改动。两端均不退化且平均提升达标时，选增益最高者。缺件或失败则暂停。开发结束后冻结方案，另用独立留出集复验。模型训练和开放式生成评审需要另配执行器。
+脚本用于有标准标签的分类任务，逐轮测试预设提示改动。两端均不退化且平均提升达标时，选增益最高者。缺件或失败则暂停。开发结束后冻结方案，另用独立留出集复验。
 
 ## 近期查新
 

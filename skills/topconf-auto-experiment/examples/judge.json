@@ -1,0 +1,49 @@
+{
+  "files": [
+    "train.py"
+  ],
+  "entry": "train.py",
+  "params": {
+    "steps": 160,
+    "quadratic": true
+  },
+  "seeds": [
+    7,
+    19,
+    31
+  ],
+  "variants": [
+    {
+      "name": "no_square",
+      "params": {
+        "quadratic": false
+      },
+      "edits": []
+    },
+    {
+      "name": "absolute",
+      "params": {},
+      "edits": [
+        {
+          "file": "train.py",
+          "old": "x * x",
+          "new": "abs(x)"
+        }
+      ]
+    }
+  ],
+  "metric": "mse",
+  "direction": "min",
+  "max_jobs": 9,
+  "timeout": 120,
+  "data_version": "synthetic-curve-v1",
+  "evaluation": {
+    "judge": "api",
+    "generator": null,
+    "rubric": "Check whether the numerical forecast matches twice the square of the input plus one within 0.1 and the explanation is clear. Score 1 for both, 0.5 for only one, 0 otherwise.",
+    "items": 2,
+    "max_calls": 18,
+    "max_tokens": 128,
+    "timeout": 60
+  }
+}

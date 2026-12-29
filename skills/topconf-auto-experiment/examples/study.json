@@ -1,0 +1,41 @@
+{
+  "files": [
+    "train.py"
+  ],
+  "entry": "train.py",
+  "params": {
+    "steps": 160,
+    "quadratic": true
+  },
+  "seeds": [
+    7,
+    19,
+    31
+  ],
+  "variants": [
+    {
+      "name": "no_square",
+      "params": {
+        "quadratic": false
+      },
+      "edits": []
+    },
+    {
+      "name": "absolute",
+      "params": {},
+      "edits": [
+        {
+          "file": "train.py",
+          "old": "x * x",
+          "new": "abs(x)"
+        }
+      ]
+    }
+  ],
+  "metric": "mse",
+  "direction": "min",
+  "max_jobs": 9,
+  "timeout": 120,
+  "data_version": "synthetic-curve-v1",
+  "evaluation": null
+}
