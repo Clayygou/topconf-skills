@@ -1,9 +1,11 @@
 ---
 name: topconf-auto-experiment
-description: 运行无人值守科研实验，自动修改代码副本、训练模型、做多种子消融、评测开放生成，或比较 GPU 和 API 上的分类提示。
+description: 从 LaTeX 初稿或研究想法提取候选主张、找出实验缺口、生成代码并回填图表和结果分析。运行无人值守训练、多种子消融、开放生成评测与 GPU/API 双端实验。
 ---
 
 # 有预算的双端实验
+
+只有 LaTeX、文本或 idea 时先读[初稿入口](draft.md)。运行 [draft.py](scripts/draft.py) 提取候选主张和实验缺口。超出内置模板时按指南从项目实现生成可信训练入口及配置，先用最小数据验证分母、方向和对照公平性，再交付集群脚本。
 
 从稿件反推实验时用 [paper.py](scripts/paper.py) 和[联动指南](../topconf-writing/references/claims.md)。plan 固定假设与比较，run 调用本地执行器，finish 从逐任务结果重算，audit 复核带编号的草稿。保留所有反例。
 

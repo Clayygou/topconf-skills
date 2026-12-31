@@ -1,0 +1,7 @@
+text,label
+very good,pos
+not bad,pos
+really good,pos
+very bad,neg
+not good,neg
+really bad,neg

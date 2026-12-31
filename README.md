@@ -55,6 +55,27 @@ python tools/install.py --check
 | 成稿投稿 | [去 AI 味](skills/topconf-author-voice/SKILL.md) · [逐节写作](skills/topconf-writing/SKILL.md) · [对抗式预审](skills/topconf-adversarial-review/SKILL.md) · [投稿检查](skills/topconf-submission/SKILL.md) · [回复与终稿](skills/topconf-rebuttal/SKILL.md) | 把核心主张落实到正文，预审、回复并复核终稿 |
 | 同行比较 | [同领域对标](skills/topconf-peer-benchmark/SKILL.md) · [匿名盲评](skills/topconf-blind-ranking/SKILL.md) · [校准审计](skills/topconf-acceptance-calibration/SKILL.md) | 建立参照组、定位短板、核对录用概率的验证依据 |
 
+## 从 LaTeX 初稿或研究想法开始
+
+[初稿入口](skills/topconf-auto-experiment/draft.md)提取候选主张、列出可能缺失的实验、生成实验代码，并将表格、矢量图和结果分析写入 LaTeX 副本。在仓库根目录用 Bash 和 Python 3.10+ 运行以下两个离线示例，数据均为合成样例。
+
+```bash
+base=skills/topconf-auto-experiment
+draft="$base/scripts/draft.py"
+python "$draft" "$base/examples/intake/paper.tex" --out private/draft --execute
+python "$draft" --idea "Reranking improves retrieval quality." --data "$base/examples/scores" --out private/idea --execute
+```
+
+打开各自输出目录的 `filled.tex`、`gain.svg`、`gaps.md` 和 `trace.json`。原稿保持不变。去掉 `--execute` 可先看计划。每次新建计划使用新目录。
+
+在 Slurm 集群放好获准使用的项目和数据后，提交一次即可完成执行与回填。默认使用 CPU。
+
+```bash
+sbatch "$base/scripts/draft_job.sh" private/main.tex --out private/remote
+```
+
+内置词二元组分类、BM25 长度归一化和逐样本配对分数三类实验。自定义训练可用 `--project path/to/study.json` 接入可信代码。缺少必要输入时暂停。主张提取依赖文本线索，需复核方法、证据与数据范围。
+
 ## 从写作主张到实验，再回到论文
 
 在[主张卡](skills/topconf-auto-experiment/examples/claims.json)中声明假设、竞争解释、对照改动、预期方向和最小有用差异。以下示例在仓库根目录用 Bash 和 Python 3.10+ 运行，离线训练完整模型和两个对照，各三个种子，再检查 Markdown 草稿。

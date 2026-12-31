@@ -57,6 +57,27 @@ and the smallest useful fix for each issue.
 | Submission | [Author voice](skills/topconf-author-voice/SKILL.md) · [Writing](skills/topconf-writing/SKILL.md) · [Adversarial review](skills/topconf-adversarial-review/SKILL.md) · [Submission checks](skills/topconf-submission/SKILL.md) · [Rebuttal](skills/topconf-rebuttal/SKILL.md) | Evidence-backed revisions and final checks |
 | Peer comparison | [Benchmark](skills/topconf-peer-benchmark/SKILL.md) · [Blind ranking](skills/topconf-blind-ranking/SKILL.md) · [Calibration audit](skills/topconf-acceptance-calibration/SKILL.md) | Matched peers, weaknesses by dimension and a check on probability claims |
 
+## Start with a LaTeX draft or an idea
+
+The [draft runner](skills/topconf-auto-experiment/draft.md) extracts candidate claims, flags possible evidence gaps, prepares experiment code and inserts a table, a vector chart and a short results analysis into a new TeX file. Run these offline examples from the repository root with Bash and Python 3.10+. Both use synthetic fixtures.
+
+```bash
+base=skills/topconf-auto-experiment
+draft="$base/scripts/draft.py"
+python "$draft" "$base/examples/intake/paper.tex" --out private/draft --execute
+python "$draft" --idea "Reranking improves retrieval quality." --data "$base/examples/scores" --out private/idea --execute
+```
+
+Open `filled.tex`, `gain.svg`, `gaps.md` and `trace.json` in the output directory. The original source stays unchanged. Omit `--execute` to inspect the plan first. Use a fresh output directory for each new plan.
+
+On Slurm, put the approved project and data on the cluster and submit once. The default job uses CPU.
+
+```bash
+sbatch "$base/scripts/draft_job.sh" private/main.tex --out private/remote
+```
+
+The built-in recipes cover bigram text classification, BM25 length normalization and paired scores. Use `--project path/to/study.json` for trusted custom training code. Missing inputs produce HOLD. Claim detection uses text cues and requires review. Development numbers alone cannot establish a scientific claim.
+
 ## From a claim to an experiment and back
 
 Define a hypothesis, competing explanation, comparison, expected winner and minimum useful difference in [claims.json](skills/topconf-auto-experiment/examples/claims.json). From the repository root, run the offline example with Bash and Python 3.10+. It trains three variants across three seeds and checks a Markdown draft. No API credentials are required.

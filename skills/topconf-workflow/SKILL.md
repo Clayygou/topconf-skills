@@ -5,6 +5,8 @@ description: 规划、接续或复盘计算机顶会论文全流程，从选题�
 
 # 顶会论文全流程
 
+用户只给 LaTeX 初稿或研究想法时，优先使用[初稿入口](../topconf-auto-experiment/draft.md)。主动读取同项目内的代码与数据说明，生成可运行的适配代码和比较方案，保留原稿。
+
 起草实证稿或补实验时，按[主张与实验联动指南](../topconf-writing/references/claims.md)先生成待验证提纲，完成实验后从原始结果重建证据，再复核段落。
 
 涉及远程实验时读 [远程验证规范](../topconf-experiment-execution/references/remote.md)。先确定目标读者、稿型、当前阶段、已有证据、资源约束及必须做出的决定。目标会议未定时记录暂定读者和可接受稿型，定稿前核对当届规则。
