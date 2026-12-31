@@ -55,6 +55,29 @@ python tools/install.py --check
 | 成稿投稿 | [去 AI 味](skills/topconf-author-voice/SKILL.md) · [逐节写作](skills/topconf-writing/SKILL.md) · [对抗式预审](skills/topconf-adversarial-review/SKILL.md) · [投稿检查](skills/topconf-submission/SKILL.md) · [回复与终稿](skills/topconf-rebuttal/SKILL.md) | 把核心主张落实到正文，预审、回复并复核终稿 |
 | 同行比较 | [同领域对标](skills/topconf-peer-benchmark/SKILL.md) · [匿名盲评](skills/topconf-blind-ranking/SKILL.md) · [校准审计](skills/topconf-acceptance-calibration/SKILL.md) | 建立参照组、定位短板、核对录用概率的验证依据 |
 
+## 从写作主张到实验，再回到论文
+
+在[主张卡](skills/topconf-auto-experiment/examples/claims.json)中声明假设、竞争解释、对照改动、预期方向和最小有用差异。以下示例在仓库根目录用 Bash 和 Python 3.10+ 运行，离线训练完整模型和两个对照，各三个种子，再检查 Markdown 草稿。
+
+```bash
+base=skills/topconf-auto-experiment
+paper="$base/scripts/paper.py"
+python "$paper" plan private/paper "$base/examples/base.json" "$base/examples/claims.json"
+python "$paper" run private/paper --execute
+python "$paper" audit private/paper "$base/examples/draft.md"
+```
+
+查看 `private/paper/outline.md` 的写作提纲与文献对话表、`evidence.json` 的逐种子差异、`reverse.md` 的段落首句与遗漏比较。草稿用 `[C1_T1]` 关联实验、`[@key]` 标记引用。脚本按标记检查，论述含义和引用真实性仍需人工核实。
+
+远程 CUDA 训练可沿用上方变量。预装 PyTorch 和 Slurm 后，一次提交即可完成训练与提纲回填。
+
+```bash
+python "$paper" plan private/neural-paper "$base/examples/neural-base.json" "$base/examples/neural-claims.json"
+sbatch "$base/scripts/paper_job.sh" private/neural-paper
+```
+
+只执行可信代码与修改。脚本按论证功能排序，保留反向和混合结果。缺件时暂停数值回填。达到开发阈值仍需独立复验。分端评审与裁决说明见[联动指南](skills/topconf-writing/references/claims.md)。
+
 ## GPU 集群与 API 双端实验
 
 [自动实验](skills/topconf-auto-experiment/SKILL.md) · [实验记忆](skills/topconf-experiment-memory/SKILL.md) · [并行探索](skills/topconf-parallel-exploration/SKILL.md) · [实验看板](skills/topconf-experiment-dashboard/SKILL.md)

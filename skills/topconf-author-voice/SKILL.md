@@ -5,6 +5,8 @@ description: 英文全文 we 过多、主语重复、中英文论文去 AI 味�
 
 # 作者风格与证据保真
 
+用[反向大纲](../topconf-writing/references/claims.md)逐段试删。辨认失去的定义、因果限定、证据或衔接，只有无信息损失时才删。给引言引用标注支撑对象和原文位置。选择方法、数据、结果或作者作主语，保留必要的责任归属。
+
 全文润色或发现 we、our 反复出现时，按[全文主语审查](references/first-person.md)处理。用本技能目录的脚本运行 `python scripts/check_revision.py --voice draft.tex` 定位章节和行号，逐段判断作者、系统和证据各自承担的动作。
 
 按[避免防御性写作](references/direct-writing.md)检查假想质疑、重复自辩和多层弱化措辞。保留真实负结果、必要限定与披露。

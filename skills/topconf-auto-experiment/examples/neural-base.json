@@ -1,0 +1,7 @@
+{
+  "files": ["neural.py"], "entry": "neural.py",
+  "params": {"steps": 100, "bias": true},
+  "seeds": [7, 19, 31], "variants": [],
+  "metric": "mse", "direction": "min", "max_jobs": 9,
+  "timeout": 120, "data_version": "synthetic-curve-v1", "evaluation": null
+}

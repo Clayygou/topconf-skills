@@ -1,0 +1,18 @@
+{
+  "question": "Can a quadratic feature reduce regression error?",
+  "gap": "A comparison with a smaller model cannot separate feature choice from capacity.",
+  "scope": "Synthetic curve, two development points, fixed training budget.",
+  "claims": [{
+    "id": "C1",
+    "hypothesis": "The square feature helps more than adding a generic nonlinear feature.",
+    "design": "Keep optimization steps and seeds fixed. Compare removal and replacement.",
+    "alternative": "An extra active coefficient alone explains the gain.",
+    "tests": [
+      {"role": "main", "question": "Does removing the square term hurt?",
+       "expect": "full", "minimum": 0.01, "params": {"quadratic": false}},
+      {"role": "control", "question": "Does an absolute-value feature work equally well?",
+       "expect": "full", "minimum": 0.01,
+       "edits": [{"file": "train.py", "old": "x * x", "new": "abs(x)"}]}
+    ]
+  }]
+}

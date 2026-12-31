@@ -5,6 +5,8 @@ description: 起草或重写计算机顶会论文的标题、摘要、引言、�
 
 # 顶会论文写作
 
+实证论文使用[主张与实验联动指南](references/claims.md)。先填摘要五个信息位与引言缺口，再为关键主张设计比较。结果回传后按证据改写主张、填文献对话表，最后用反向大纲审查草稿。
+
 完成初稿后做[全文主语审查](../topconf-author-voice/references/first-person.md)，检查连续 We 起句、作者归属、段落衔接与结果前置。
 
 动笔前先做[主线设计](../topconf-storytelling/references/story.md)和[首图草案](../topconf-figures/references/figure-one.md)。正文直接陈述发现与证据，按[避免防御性写作](../topconf-author-voice/references/direct-writing.md)清除预演式自辩。

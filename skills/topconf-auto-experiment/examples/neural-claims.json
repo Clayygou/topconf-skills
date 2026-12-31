@@ -1,0 +1,17 @@
+{
+  "question": "Which design choices affect the fit of a small neural regressor?",
+  "gap": "Removing biases also changes the function family.",
+  "scope": "Synthetic regression, fixed width, three seeds.",
+  "claims": [{
+    "id": "C1", "hypothesis": "Bias improves fit under Tanh.",
+    "design": "Compare the same network with and without biases.",
+    "alternative": "The advantage may depend on the activation function.",
+    "tests": [
+      {"role": "main", "question": "How does disabling biases change error?",
+       "expect": "full", "minimum": 0.01, "params": {"bias": false}},
+      {"role": "boundary", "question": "Does Tanh outperform ReLU with biases enabled?",
+       "expect": "full", "minimum": 0.01,
+       "edits": [{"file": "neural.py", "old": "nn.Tanh()", "new": "nn.ReLU()"}]}
+    ]
+  }]
+}

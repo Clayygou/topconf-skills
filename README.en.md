@@ -57,6 +57,29 @@ and the smallest useful fix for each issue.
 | Submission | [Author voice](skills/topconf-author-voice/SKILL.md) · [Writing](skills/topconf-writing/SKILL.md) · [Adversarial review](skills/topconf-adversarial-review/SKILL.md) · [Submission checks](skills/topconf-submission/SKILL.md) · [Rebuttal](skills/topconf-rebuttal/SKILL.md) | Evidence-backed revisions and final checks |
 | Peer comparison | [Benchmark](skills/topconf-peer-benchmark/SKILL.md) · [Blind ranking](skills/topconf-blind-ranking/SKILL.md) · [Calibration audit](skills/topconf-acceptance-calibration/SKILL.md) | Matched peers, weaknesses by dimension and a check on probability claims |
 
+## From a claim to an experiment and back
+
+Define a hypothesis, competing explanation, comparison, expected winner and minimum useful difference in [claims.json](skills/topconf-auto-experiment/examples/claims.json). From the repository root, run the offline example with Bash and Python 3.10+. It trains three variants across three seeds and checks a Markdown draft. No API credentials are required.
+
+```bash
+base=skills/topconf-auto-experiment
+paper="$base/scripts/paper.py"
+python "$paper" plan private/paper "$base/examples/base.json" "$base/examples/claims.json"
+python "$paper" run private/paper --execute
+python "$paper" audit private/paper "$base/examples/draft.md"
+```
+
+Read `private/paper/outline.md` for the argument and literature prompts, `evidence.json` for paired differences, and `reverse.md` for paragraph openings, citations and missing test links. Mark comparisons as `[C1_T1]` and citations as `[@key]`. These checks use explicit markers. Verify the prose, references and interpretation yourself.
+
+For one unattended CUDA job with PyTorch and Slurm, reuse the variables above.
+
+```bash
+python "$paper" plan private/neural-paper "$base/examples/neural-base.json" "$base/examples/neural-claims.json"
+sbatch "$base/scripts/paper_job.sh" private/neural-paper
+```
+
+Only run trusted sources and edits. The script orders planned tests by purpose, preserves mixed and opposite outcomes, and withholds numerical conclusions on incomplete returns. A threshold match is descriptive development evidence. Use independent confirmation before making broader claims. See the [workflow guide](skills/topconf-writing/references/claims.md) for split evaluation and status codes. The generated editorial prompts are in Chinese.
+
 ## GPU and API experiments
 
 [Automatic trials](skills/topconf-auto-experiment/SKILL.md) · [Experiment memory](skills/topconf-experiment-memory/SKILL.md) · [Parallel exploration](skills/topconf-parallel-exploration/SKILL.md) · [Dashboard](skills/topconf-experiment-dashboard/SKILL.md)
